@@ -6358,5 +6358,129 @@
       if (backdrop) backdrop.addEventListener("click", function (e) { if (e.target === backdrop) fecharModal(); });
     })();
   </script>
+
+  <!-- Pop-up: novo WhatsApp DrApp -->
+  <style>
+    :root{
+      --drapp-cor:#006dc7;
+      --drapp-cor-escura:#003570;
+      --wpp:#25D366;
+      --wpp-escuro:#1DA851;
+    }
+    .wpp-overlay{
+      position:fixed;inset:0;z-index:10040;display:none;align-items:center;justify-content:center;
+      padding:16px;background:rgba(10,30,40,.55);backdrop-filter:blur(3px);
+    }
+    .wpp-overlay.aberto{display:flex;animation:wppFade .25s ease}
+    .wpp-modal{
+      position:relative;width:100%;max-width:420px;background:#fff;border-radius:20px;
+      box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;font-family:inherit;
+      animation:wppSobe .3s ease;
+    }
+    .wpp-topo{
+      background:linear-gradient(135deg,var(--drapp-cor),var(--drapp-cor-escura));
+      color:#fff;text-align:center;padding:28px 24px 22px;
+    }
+    .wpp-icone{
+      width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--wpp);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(255,255,255,.18);
+    }
+    .wpp-icone svg{width:34px;height:34px;fill:#fff}
+    .wpp-topo h2{margin:0;font-size:22px;line-height:1.25}
+    .wpp-corpo{padding:22px 24px 24px;text-align:center;color:#33414a}
+    .wpp-corpo p{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+    .wpp-numero{
+      display:inline-block;margin:2px 0 16px;padding:10px 18px;border-radius:12px;
+      background:#EAF7F0;color:#0b6b3a;font-size:24px;font-weight:700;letter-spacing:.5px;
+    }
+    .wpp-btn{
+      display:block;width:100%;box-sizing:border-box;padding:14px 16px;border:0;border-radius:12px;
+      font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;
+    }
+    .wpp-btn-principal{background:var(--wpp);color:#fff}
+    .wpp-btn-principal:hover{background:var(--wpp-escuro)}
+    .wpp-btn-sec{background:transparent;color:#6b7780;font-weight:600;margin-top:6px;font-size:14px}
+    .wpp-nota{font-size:12.5px;color:#7b8790;margin-top:12px}
+    .wpp-fechar{
+      position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;
+      background:rgba(255,255,255,.2);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+    }
+    .wpp-fechar:hover{background:rgba(255,255,255,.35)}
+    @keyframes wppFade{from{opacity:0}to{opacity:1}}
+    @keyframes wppSobe{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+    @media (prefers-reduced-motion:reduce){.wpp-overlay.aberto,.wpp-modal{animation:none}}
+  </style>
+
+  <div class="wpp-overlay" id="wppOverlay" role="dialog" aria-modal="true" aria-labelledby="wppTitulo">
+    <div class="wpp-modal">
+      <button class="wpp-fechar" id="wppFechar" aria-label="Fechar aviso">&times;</button>
+
+      <div class="wpp-topo">
+        <div class="wpp-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2zm5.8 14.2c-.25.7-1.45 1.34-2 1.4-.52.06-1.17.08-1.88-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.08.92 2.23.08.15.12.33.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
+        </div>
+        <h2 id="wppTitulo">Temos um novo número de WhatsApp!</h2>
+      </div>
+
+      <div class="wpp-corpo">
+        <p>Salve o <strong>novo contato</strong> e continue pedindo seu orçamento de exames com preços especiais.</p>
+        <div class="wpp-numero" id="wppNumeroTxt">(11) 91752-2017</div>
+        <a class="wpp-btn wpp-btn-principal" id="wppLink" href="https://wa.me/5511917522017?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento!" target="_blank" rel="noopener">
+          Chamar no novo WhatsApp
+        </a>
+        <button type="button" class="wpp-btn wpp-btn-sec" id="wppEntendi">Entendi, obrigado</button>
+        <div class="wpp-nota">O número antigo não receberá mais mensagens.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var CHAVE='drapp_wpp_novo';
+    var DIAS_ATE_REAPARECER=3;
+    var ATRASO_MS=1500;
+    var VALIDO_ATE=new Date('2027-01-31');
+
+    if(new Date()>VALIDO_ATE) return;
+    try{
+      var ultimo=parseInt(localStorage.getItem(CHAVE)||'0',10);
+      if(ultimo && (Date.now()-ultimo)<DIAS_ATE_REAPARECER*86400000) return;
+    }catch(e){}
+
+    var ov=document.getElementById('wppOverlay');
+    if(!ov) return;
+
+    function privacidadeLivre(){
+      var b=document.getElementById('privacyBanner');
+      var m=document.getElementById('privacyModalBackdrop');
+      if(b && b.classList.contains('is-visible')) return false;
+      if(m && m.classList.contains('is-visible')) return false;
+      return true;
+    }
+
+    function abrir(){
+      ov.classList.add('aberto');
+      var link=document.getElementById('wppLink');
+      if(link) link.focus();
+    }
+
+    function tentarAbrir(){
+      if(!privacidadeLivre()){ setTimeout(tentarAbrir,500); return; }
+      abrir();
+    }
+
+    function fechar(){
+      ov.classList.remove('aberto');
+      try{localStorage.setItem(CHAVE,String(Date.now()));}catch(e){}
+    }
+
+    document.getElementById('wppFechar').addEventListener('click',fechar);
+    document.getElementById('wppEntendi').addEventListener('click',fechar);
+    document.getElementById('wppLink').addEventListener('click',fechar);
+    ov.addEventListener('click',function(e){ if(e.target===ov) fechar(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('aberto')) fechar(); });
+    setTimeout(tentarAbrir,ATRASO_MS);
+  })();
+  </script>
 </body>
 </html>
