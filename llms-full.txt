@@ -54,12 +54,12 @@ O DrApp é um serviço brasileiro de orçamento de exames laboratoriais e de ima
 - Um exame do meu pedido não apareceu no orçamento. Por quê? Provavelmente ele não faz parte da parceria com o laboratório escolhido ou o laboratório não o realiza. A equipe avisa qual exame ficou de fora. Eletroencefalograma e colonoscopia, por exemplo, não são realizados pelos laboratórios parceiros.
 - Como recebo o resultado do exame? Pelo próprio laboratório, em geral no aplicativo ou no site dele, ou na unidade. O DrApp não tem acesso aos resultados. Dúvidas sobre o resultado devem ser tiradas com o laboratório ou com o médico que pediu o exame.
 - Posso fazer o orçamento para um familiar? Sim. Basta informar os dados do paciente: nome completo, CPF, data de nascimento, e-mail e telefone. O contato pode ser o WhatsApp do próprio familiar.
-- Como falo com a equipe do DrApp? Pelo WhatsApp (11) 96907-2017 ou pelo e-mail info@drapp.com.br. O número do DrApp é só para mensagens de WhatsApp: não fazemos ligações. O atendimento funciona de segunda a sexta, das 8h30 às 18h. Mensagens fora desse horário são respondidas no início do próximo expediente.
+- Como falo com a equipe do DrApp? Pelo WhatsApp (11) 91752-2017 ou pelo e-mail info@drapp.com.br. O número do DrApp é só para mensagens de WhatsApp: não fazemos ligações. O atendimento funciona de segunda a sexta, das 8h30 às 18h. Mensagens fora desse horário são respondidas no início do próximo expediente.
 
 ## Contato
 
 - Site: https://www.drapp.com.br
-- WhatsApp: +55 11 96907-2017 (somente mensagens; o DrApp não faz ligações)
+- WhatsApp: +55 11 91752-2017 (somente mensagens; o DrApp não faz ligações)
 - Idioma: português (Brasil)
 
 ## Todos os artigos do blog
